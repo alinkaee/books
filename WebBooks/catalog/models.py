@@ -68,6 +68,9 @@ class Book(models.Model):
     photo = models.ImageField(upload_to='images', help_text='вставьте картинку для обложки книжки',
                               verbose_name='обложка')
 
+    def display_author(self):
+        return ', ' .join([author.last_name for author in self.author.all()])
+    display_author.short_description = 'авторы'
     def __str__(self):
         return self.title
 
